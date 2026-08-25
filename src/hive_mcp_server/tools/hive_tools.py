@@ -1,3 +1,4 @@
+import json
 import os
 
 from impala.dbapi import connect
@@ -21,3 +22,26 @@ def get_db_connection():
         use_ssl=_env_bool("HIVE_USE_SSL", False),
         kerberos_service_name=os.getenv("HIVE_KERBEROS_SERVICE_NAME", "hive"),
     )
+
+
+_READ_ONLY_PREFIXES = ("select", "show", "describe", "with")
+
+
+def execute_query(query: str) -> str:
+    """Execute a read-only SQL query on Hive and return results as JSON."""
+    if not query.strip().lower().startswith(_READ_ONLY_PREFIXES):
+        return ("Error: only read-only queries are allowed "
+                "(select, show, describe, with).")
+    conn = None
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute(query)
+        columns = [col[0] for col in cursor.description]
+        rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
+        return json.dumps(rows, default=str)
+    except Exception as exc:  # surface DB error text to the LLM
+        return f"Error executing query: {exc}"
+    finally:
+        if conn is not None:
+            conn.close()
