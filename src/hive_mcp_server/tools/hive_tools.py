@@ -2,13 +2,14 @@ import json
 import os
 
 from impala.dbapi import connect
+from impala.interface import Connection
 
 
 def _env_bool(name: str, default: bool) -> bool:
     return os.getenv(name, str(default)).strip().lower() == "true"
 
 
-def get_db_connection():
+def get_db_connection() -> Connection:
     """Open a HiveServer2 connection from HIVE_* env vars via impyla."""
     return connect(
         host=os.getenv("HIVE_HOST", "localhost"),
@@ -29,6 +30,7 @@ _READ_ONLY_PREFIXES = ("select", "show", "describe", "with")
 
 def execute_query(query: str) -> str:
     """Execute a read-only SQL query on Hive and return results as JSON."""
+    # Prefix check only: blocks naive write attempts, not a full SQL parser.
     if not query.strip().lower().startswith(_READ_ONLY_PREFIXES):
         return ("Error: only read-only queries are allowed "
                 "(select, show, describe, with).")

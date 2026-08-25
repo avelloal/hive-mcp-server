@@ -26,6 +26,20 @@ def test_select_returns_json_rows():
     conn.close.assert_called_once()
 
 
+def test_show_prefix_accepted():
+    conn, cursor = _mock_conn(
+        [("database_name", "STRING")],
+        [("default",), ("tpcds",)],
+    )
+    with patch.object(ht, "get_db_connection", return_value=conn) as mock_conn:
+        out = ht.execute_query("SHOW DATABASES")
+    assert mock_conn.called
+    assert json.loads(out) == [
+        {"database_name": "default"},
+        {"database_name": "tpcds"},
+    ]
+
+
 def test_write_query_rejected():
     with patch.object(ht, "get_db_connection") as mock_conn:
         out = ht.execute_query("DROP TABLE users")
