@@ -23,7 +23,7 @@ published to PyPI. The `hive-mcp-server` entry point is defined in the project's
     "mcpServers": {
         "Hive": {
             "command": "uvx",
-            "args": ["--from", "git+https://github.com/avelloal/hive-mcp-server", "hive-mcp-server"],
+            "args": ["--from", "git+https://github.com/avelloal/hive-mcp-server@v0.1.0", "hive-mcp-server"],
             "env": { "...": "see mcp-config.json" }
         }
     }
@@ -67,5 +67,7 @@ Once registered, Agent Studio discovers two tools you can attach to agents:
 - **Kerberos (CDP Base / GSSAPI)** is not practical through the `uvx`/stdio path
   without a mounted keytab and ticket in the runtime — prefer the LDAP-over-HTTPS
   (CDW) preset above when driving from Agent Studio.
-- **Reproducibility.** `uvx` runs the default branch. To pin a released version,
-  append a git ref: `git+https://github.com/avelloal/hive-mcp-server@v0.1.0`.
+- **Reproducibility.** The config pins the `v0.1.0` tag
+  (`git+https://github.com/avelloal/hive-mcp-server@v0.1.0`) so `uvx` runs a fixed
+  release. To track the latest instead, drop the `@v0.1.0` suffix; to move to a
+  newer release, bump the tag.

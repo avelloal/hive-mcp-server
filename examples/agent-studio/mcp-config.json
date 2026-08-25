@@ -4,7 +4,7 @@
             "command": "uvx",
             "args": [
                 "--from",
-                "git+https://github.com/avelloal/hive-mcp-server",
+                "git+https://github.com/avelloal/hive-mcp-server@v0.1.0",
                 "hive-mcp-server"
             ],
             "env": {
