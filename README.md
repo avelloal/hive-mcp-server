@@ -118,6 +118,50 @@ uv run hive-mcp-server
 
 ---
 
+## MCP client configuration
+
+MCP hosts (Claude Desktop, Cloudera AI Agent Studio, etc.) register servers with
+a `mcpServers` JSON block. `uvx` runs this server straight from GitHub — no
+local install or PyPI publish required. Fill in the `HIVE_*` values for your
+environment (see [Configuration](#configuration) and the presets above).
+
+```json
+{
+    "mcpServers": {
+        "Hive": {
+            "command": "uvx",
+            "args": [
+                "--from",
+                "git+https://github.com/avelloal/hive-mcp-server@v0.1.0",
+                "hive-mcp-server"
+            ],
+            "env": {
+                "HIVE_HOST": "<coordinator-hostname>.dw.cloudera.site",
+                "HIVE_PORT": "443",
+                "HIVE_DATABASE": "default",
+                "HIVE_USER": "<workload-username>",
+                "HIVE_PASSWORD": "<workload-password>",
+                "HIVE_AUTH_MECHANISM": "LDAP",
+                "HIVE_USE_HTTP_TRANSPORT": "true",
+                "HIVE_HTTP_PATH": "cliservice",
+                "HIVE_USE_SSL": "true"
+            }
+        }
+    }
+}
+```
+
+The example above targets **CDP Public Cloud / CDW**. For local or Kerberos
+targets, swap the `env` values using the [presets above](#deployment-presets).
+`@v0.1.0` pins a fixed release — drop it to track the latest, or bump it for a
+newer version.
+
+For **Cloudera AI Agent Studio** specifically (registration steps, env-var
+handling, stdio/`uvx` limitations), see
+[`examples/agent-studio/`](./examples/agent-studio/).
+
+---
+
 ## Smoke test
 
 1. Start a local HiveServer2 (e.g., Apache Hive Docker image):
