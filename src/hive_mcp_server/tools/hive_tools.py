@@ -45,3 +45,19 @@ def execute_query(query: str) -> str:
     finally:
         if conn is not None:
             conn.close()
+
+
+def get_schema() -> str:
+    """List table names in the configured Hive database as JSON."""
+    conn = None
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SHOW TABLES")
+        tables = [row[0] for row in cursor.fetchall()]
+        return json.dumps(tables, default=str)
+    except Exception as exc:
+        return f"Error retrieving schema: {exc}"
+    finally:
+        if conn is not None:
+            conn.close()
