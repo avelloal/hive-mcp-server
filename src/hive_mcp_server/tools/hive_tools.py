@@ -1,0 +1,23 @@
+import os
+
+from impala.dbapi import connect
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    return os.getenv(name, str(default)).strip().lower() == "true"
+
+
+def get_db_connection():
+    """Open a HiveServer2 connection from HIVE_* env vars via impyla."""
+    return connect(
+        host=os.getenv("HIVE_HOST", "localhost"),
+        port=int(os.getenv("HIVE_PORT", "10000")),
+        database=os.getenv("HIVE_DATABASE", "default"),
+        user=os.getenv("HIVE_USER") or None,
+        password=os.getenv("HIVE_PASSWORD") or None,
+        auth_mechanism=os.getenv("HIVE_AUTH_MECHANISM", "PLAIN"),
+        use_http_transport=_env_bool("HIVE_USE_HTTP_TRANSPORT", False),
+        http_path=os.getenv("HIVE_HTTP_PATH", "cliservice"),
+        use_ssl=_env_bool("HIVE_USE_SSL", False),
+        kerberos_service_name=os.getenv("HIVE_KERBEROS_SERVICE_NAME", "hive"),
+    )
