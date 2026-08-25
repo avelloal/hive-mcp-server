@@ -1,4 +1,5 @@
 import os
+import sys
 
 from dotenv import load_dotenv
 from fastmcp import FastMCP
@@ -25,7 +26,7 @@ def get_schema() -> str:
 
 def main():
     transport = os.getenv("MCP_TRANSPORT", "stdio")
-    print(f"Starting Apache Hive MCP Server via transport: {transport}")
+    print(f"Starting Apache Hive MCP Server via transport: {transport}", file=sys.stderr)
     mcp.run(transport=transport)
 
 
