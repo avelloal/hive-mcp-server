@@ -1,0 +1,23 @@
+{
+    "mcpServers": {
+        "Hive": {
+            "command": "uvx",
+            "args": [
+                "--from",
+                "git+https://github.com/avelloal/hive-mcp-server",
+                "hive-mcp-server"
+            ],
+            "env": {
+                "HIVE_HOST": "<coordinator-hostname>.dw.cloudera.site",
+                "HIVE_PORT": "443",
+                "HIVE_DATABASE": "default",
+                "HIVE_USER": "<workload-username>",
+                "HIVE_PASSWORD": "<workload-password>",
+                "HIVE_AUTH_MECHANISM": "LDAP",
+                "HIVE_USE_HTTP_TRANSPORT": "true",
+                "HIVE_HTTP_PATH": "cliservice",
+                "HIVE_USE_SSL": "true"
+            }
+        }
+    }
+}
