@@ -8,6 +8,26 @@ read-only tools that an LLM agent can call.
 
 ---
 
+## Project summary
+
+- **What it is** — a Model Context Protocol server that lets an LLM agent query
+  Apache Hive: list tables and run read-only SQL, with results returned as JSON.
+- **Feature parity** — mirrors Cloudera's
+  [Impala/Iceberg MCP server](https://github.com/cloudera/iceberg-mcp-server):
+  same `execute_query` + `get_schema` tools and structure, with the connection
+  layer swapped to HiveServer2 via [`impyla`](https://github.com/cloudera/impyla).
+- **Works everywhere HiveServer2 does** — open-source Apache Hive, CDP Base
+  (Kerberos/LDAP), and CDP Public Cloud / CDW (Knox, LDAP over HTTPS). Auth,
+  transport, and TLS are all driven by `HIVE_*` environment variables.
+- **Safe by default** — `execute_query` enforces a read-only prefix guard
+  (`SELECT`/`SHOW`/`DESCRIBE`/`WITH`); write/DDL statements are rejected before a
+  connection is opened.
+- **Transport** — `stdio` (default), `http`, or `sse`, selected via `MCP_TRANSPORT`.
+- **Tech stack** — Python ≥3.10, [FastMCP](https://github.com/jlowin/fastmcp),
+  `impyla`, `uv`. 11 unit tests (connection mocked — no live Hive required).
+
+---
+
 ## Tools
 
 | Tool | Signature | Description |
