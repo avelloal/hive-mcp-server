@@ -33,6 +33,7 @@ def test_cdp_public_cloud_connection(monkeypatch):
         monkeypatch,
     )
     assert kwargs["auth_mechanism"] == "LDAP"
+    assert kwargs["port"] == 443
     assert kwargs["use_http_transport"] is True
     assert kwargs["use_ssl"] is True
     assert kwargs["http_path"] == "cliservice"
@@ -48,3 +49,5 @@ def test_kerberos_connection(monkeypatch):
     )
     assert kwargs["auth_mechanism"] == "GSSAPI"
     assert kwargs["kerberos_service_name"] == "hive"
+    assert kwargs["use_ssl"] is False
+    assert kwargs["use_http_transport"] is False
